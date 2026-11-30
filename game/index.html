@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwood — Survive the Hollow Night</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="800"></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="vitals">
+      <div class="bar-row"><span class="bar-label">❤ Health</span><div class="bar"><div id="hp-fill" class="fill hp"></div></div><span id="hp-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+      <div class="bar-row"><span class="bar-label">⚡ Stamina</span><div class="bar"><div id="stamina-fill" class="fill stamina"></div></div><span id="stamina-num" class="bar-num">100</span></div>
+    </div>
+    <div id="clock-box">
+      <div id="day-label">Day 1</div>
+      <div id="phase-label">Morning</div>
+      <div id="clock-bar"><div id="clock-fill"></div><div id="clock-marker">☀</div></div>
+      <div id="objective">Survive 5 nights</div>
+    </div>
+    <div id="inventory">
+      <div class="slot" data-item="wood" title="Wood — chop pine trees (E)"><span class="slot-icon">🪵</span><span class="slot-count" id="count-wood">0</span><span class="slot-name">Wood</span></div>
+      <div class="slot" data-item="stone" title="Stone — mine grey rocks (E)"><span class="slot-icon">🪨</span><span class="slot-count" id="count-stone">0</span><span class="slot-name">Stone</span></div>
+      <div class="slot" data-item="berry" title="Berries — pick red bushes (E). Press Q to eat."><span class="slot-icon">🫐</span><span class="slot-count" id="count-berry">0</span><span class="slot-name">Berry</span></div>
+      <div class="slot" data-item="fiber" title="Fiber — pull dry grass (E)"><span class="slot-icon">🌾</span><span class="slot-count" id="count-fiber">0</span><span class="slot-name">Fiber</span></div>
+      <div class="slot" data-item="meal" title="Cooked meal — craft at a campfire. Press R to eat."><span class="slot-icon">🍲</span><span class="slot-count" id="count-meal">0</span><span class="slot-name">Meal</span></div>
+      <div class="slot" data-item="torch" title="Torch — keeps wolves back at night"><span class="slot-icon">🔥</span><span class="slot-count" id="count-torch">0</span><span class="slot-name">Torch</span></div>
+    </div>
+    <div id="craft-panel">
+      <div class="craft-title">Craft</div>
+      <button class="craft-btn" id="craft-campfire" data-recipe="campfire">🔥 Campfire <span class="cost">5🪵 3🪨</span></button>
+      <button class="craft-btn" id="craft-shelter" data-recipe="shelter">⛺ Shelter <span class="cost">8🪵 4🌾</span></button>
+      <button class="craft-btn" id="craft-torch" data-recipe="torch">🕯️ Torch <span class="cost">2🪵 1🌾</span></button>
+      <button class="craft-btn" id="craft-meal" data-recipe="meal">🍲 Cook meal <span class="cost">3🫐 · needs fire</span></button>
+    </div>
+    <div id="hint-bar">WASD / arrows — move &nbsp;·&nbsp; E — gather &nbsp;·&nbsp; Space / click — swing axe &nbsp;·&nbsp; Q — eat berry &nbsp;·&nbsp; R — eat meal &nbsp;·&nbsp; Shift — sprint</div>
+    <div id="toast"></div>
+    <div id="wolf-warning" class="hidden">🐺 WOLVES ARE HUNTING — STAY NEAR THE FIRE!</div>
+  </div>
+
+  <div id="title-screen" class="overlay">
+    <h1>EMBERWOOD</h1>
+    <h2>Survive the Hollow Night</h2>
+    <p class="tagline">Five nights in a hungry forest. Gather wood, stone, berries and fiber by day.
+      Raise a campfire and a shelter before dark — because when the sun goes down,
+      the grey wolves come out to hunt.</p>
+    <ul class="howto">
+      <li><b>WASD / arrows</b> — walk the forest (Shift to sprint)</li>
+      <li><b>E</b> — gather wood, stone, berries, fiber</li>
+      <li><b>Craft</b> — campfire, shelter, torch, cooked meals</li>
+      <li><b>Space / click</b> — swing your axe at wolves</li>
+      <li><b>Q / R</b> — eat berries / a cooked meal</li>
+      <li><b>Goal</b> — stay alive until dawn of Day 6</li>
+    </ul>
+    <button id="start-btn">▶ &nbsp;Enter the forest</button>
+    <p class="credit">An original game — art, music and sounds made for Emberwood.</p>
+  </div>
+
+  <div id="end-screen" class="overlay hidden">
+    <h1 id="end-title">You survived!</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="restart-btn">↻ &nbsp;Play again</button>
+  </div>
+
+  <div id="selftest" class="hidden"></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+/* Emberwood — HUD and overlay styling, woodland palette, no external assets. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #101a12; overflow: hidden; }
+body { font-family: "Trebuchet MS", Verdana, sans-serif; color: #f3ead2; }
+#stage { position: relative; width: 1280px; height: 800px; margin: 0 auto; }
+#game { display: block; width: 1280px; height: 800px; background: #2e4a2f; }
+.hidden { display: none !important; }
+
+/* ---- HUD ---- */
+#hud { position: absolute; inset: 0; pointer-events: none; }
+#vitals { position: absolute; top: 12px; left: 12px; width: 300px; background: rgba(16, 26, 18, 0.72);
+  border: 2px solid #6b4f2a; border-radius: 10px; padding: 10px 12px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+.bar-label { width: 86px; font-size: 14px; font-weight: bold; text-shadow: 1px 1px 2px #000; }
+.bar { flex: 1; height: 16px; background: #241a10; border: 1px solid #8a6d3b; border-radius: 8px; overflow: hidden; }
+.fill { height: 100%; transition: width 0.25s; }
+.fill.hp { background: linear-gradient(#ff6b5e, #c22e22); }
+.fill.hunger { background: linear-gradient(#ffb347, #e07b00); }
+.fill.stamina { background: linear-gradient(#7ee081, #2e9e4f); }
+.bar-num { width: 30px; text-align: right; font-size: 14px; font-weight: bold; }
+
+#clock-box { position: absolute; top: 12px; left: 50%; transform: translateX(-50%); width: 260px;
+  text-align: center; background: rgba(16, 26, 18, 0.72); border: 2px solid #6b4f2a; border-radius: 10px; padding: 8px 12px; }
+#day-label { font-size: 20px; font-weight: bold; letter-spacing: 1px; }
+#phase-label { font-size: 14px; color: #ffd98a; }
+#clock-bar { position: relative; height: 10px; margin: 7px 0 5px; background: linear-gradient(90deg, #ffd98a 0%, #ff9a3c 45%, #1c2a55 55%, #0a1030 100%);
+  border-radius: 5px; border: 1px solid #8a6d3b; }
+#clock-fill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255,255,255,0.25); border-radius: 5px; }
+#clock-marker { position: absolute; top: -9px; font-size: 15px; transform: translateX(-50%); }
+#objective { font-size: 12px; color: #cfe3b0; }
+
+#inventory { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+.slot { width: 62px; padding: 6px 2px 4px; text-align: center; background: rgba(16, 26, 18, 0.78);
+  border: 2px solid #6b4f2a; border-radius: 8px; }
+.slot-icon { display: block; font-size: 24px; line-height: 1; }
+.slot-count { display: block; font-size: 18px; font-weight: bold; color: #ffe9a8; }
+.slot-name { display: block; font-size: 11px; color: #d8cba6; }
+
+#craft-panel { position: absolute; right: 12px; bottom: 52px; width: 228px; background: rgba(16, 26, 18, 0.78);
+  border: 2px solid #6b4f2a; border-radius: 10px; padding: 8px; pointer-events: auto; }
+.craft-title { font-size: 14px; font-weight: bold; letter-spacing: 1px; margin-bottom: 6px; color: #ffd98a; }
+.craft-btn { display: block; width: 100%; margin: 4px 0; padding: 7px 8px; text-align: left; font-size: 14px;
+  font-family: inherit; color: #f3ead2; background: #3a5a34; border: 1px solid #8a6d3b; border-radius: 7px; cursor: pointer; }
+.craft-btn:hover:not(:disabled) { background: #4a723f; }
+.craft-btn:disabled { opacity: 0.45; cursor: default; }
+.craft-btn .cost { float: right; font-size: 12px; color: #ffe9a8; }
+
+#hint-bar { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); font-size: 13px;
+  background: rgba(16, 26, 18, 0.72); border: 1px solid #6b4f2a; border-radius: 8px; padding: 6px 12px; white-space: nowrap; }
+#toast { position: absolute; left: 50%; bottom: 52px; transform: translateX(-50%); font-size: 16px; font-weight: bold;
+  color: #ffe9a8; text-shadow: 1px 1px 3px #000; opacity: 0; transition: opacity 0.3s; }
+#wolf-warning { position: absolute; top: 118px; left: 50%; transform: translateX(-50%); font-size: 18px; font-weight: bold;
+  color: #ff8a7a; background: rgba(60, 8, 8, 0.8); border: 2px solid #a33; border-radius: 10px; padding: 8px 16px; }
+
+/* ---- Overlays ---- */
+.overlay { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(20, 40, 22, 0.88), rgba(6, 12, 7, 0.96)); text-align: center; padding: 40px; }
+.overlay h1 { font-size: 64px; letter-spacing: 8px; color: #ffb347; text-shadow: 0 0 24px rgba(255, 150, 40, 0.6), 3px 3px 0 #3a2408; }
+.overlay h2 { font-size: 24px; letter-spacing: 3px; color: #cfe3b0; margin: 6px 0 18px; }
+.tagline { max-width: 640px; font-size: 17px; line-height: 1.5; color: #f3ead2; }
+.howto { list-style: none; margin: 20px 0; font-size: 15px; line-height: 1.9; text-align: left; }
+.howto b { color: #ffd98a; }
+.overlay button { font-family: inherit; font-size: 20px; font-weight: bold; color: #241a10; background: linear-gradient(#ffd98a, #ff9a3c);
+  border: 2px solid #8a6d3b; border-radius: 12px; padding: 14px 34px; cursor: pointer; margin-top: 8px; }
+.overlay button:hover { filter: brightness(1.1); }
+.credit { margin-top: 22px; font-size: 12px; color: #9db08a; }
+#end-text { max-width: 560px; font-size: 18px; line-height: 1.5; margin: 12px 0; }
+#end-stats { font-size: 16px; line-height: 1.8; color: #ffe9a8; margin-bottom: 10px; }
+#selftest { position: absolute; left: 8px; bottom: 8px; font-size: 13px; color: #bfffbf; background: rgba(0,0,0,0.7);
+  padding: 6px 10px; border-radius: 6px; white-space: pre-line; }
